@@ -38,7 +38,7 @@ export default function Sidebar({ name, email, avatar, resumes, current }: Props
             <path d="M14 3v5h5M9 13h6M9 17h4" />
           </svg>
         </span>
-        AllMyResume
+        All My Resumes
       </div>
       <input ref={box} className="find" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search (press /)" aria-label="Search resumes" />
       <nav className="slist">
@@ -54,6 +54,8 @@ export default function Sidebar({ name, email, avatar, resumes, current }: Props
         {found.length === 0 && <p className="head">{q ? "No matches" : "Nothing uploaded yet"}</p>}
       </nav>
       <div className="grow" />
+      <a className="foot" href="/settings">Settings</a>
+      <a className="foot" href="/about">About Us</a>
       <button className="theme" onClick={toggle}>◐ Switch theme</button>
       <div className="me">
         {avatar ? (

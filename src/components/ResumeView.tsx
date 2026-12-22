@@ -4,6 +4,7 @@ import Sidebar from "@/components/Sidebar";
 import { createClient } from "@/lib/supabase/client";
 import { COLORS, grad } from "@/lib/look";
 import type { Resume } from "@/lib/types";
+import ShareButton from "@/components/ShareButton";
 
 type Props = { list: Resume[]; initial: Resume; preview?: string; name: string; email: string; avatar?: string };
 const day = (d: string) => new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
@@ -48,6 +49,7 @@ export default function ResumeView({ list, initial, preview, name, email, avatar
             <button className="btn" disabled={busy} aria-pressed={r.pinned} onClick={pin}>{r.pinned ? "★ Pinned" : "☆ Pin"}</button>
             <button className="btn" disabled={busy} onClick={() => setConfirm(true)}>Delete</button>
             <button className="btn primary" disabled={busy} onClick={download}>Download</button>
+            <ShareButton id={r.id} name={r.name} onCreated={() => setR((prev) => ({ ...prev, shares: prev.shares + 1 }))} />
           </div>
         </header>
         <div className="stage">

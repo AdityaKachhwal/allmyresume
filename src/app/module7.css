@@ -1,0 +1,26 @@
+.doc { max-width: 680px; margin: 0 auto; padding: 32px 20px; height: 100%; overflow: auto; }
+.doc h2 { font-size: 18px; margin-bottom: 4px; }
+.legal { position: fixed; bottom: 10px; width: 100%; text-align: center; font-size: 13px; }
+.slist + .grow + a, .foot { color: inherit; }
+.foot { display: block; padding: 6px 22px; }
+.sheet .fld { margin: 0 8px 8px 0; }
+a.btn { display: inline-block; text-decoration: none; }
+:focus-visible { outline: 3px solid #9B8CFF; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+.app > .doc { width: 100%; }
+
+/* Settings and About: banner and cards */
+.app > .doc { max-width: none; margin: 0; padding: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; align-content: start; }
+.app > .doc > a, .app > .doc > h1, .app > .doc > nav, .app > .doc > section:nth-of-type(-n+3) { grid-column: 1 / -1; }
+.app > .doc > h1 { margin: 0; padding: 36px 28px; border-radius: 20px; color: #fff; font: 800 36px "Bricolage Grotesque", sans-serif; background: linear-gradient(135deg, #6D5BFF, #B23FFF 60%, #FF6B8B); }
+.app > .doc > section { padding: 20px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(109,91,255,.10); }
+.app > .doc > section h2 { margin: 0 0 6px; font: 800 20px "Bricolage Grotesque", sans-serif; }
+.app > .doc > section p { margin: 0; color: var(--mute); line-height: 1.6; }
+.app > .doc > section:nth-of-type(n+4) { border-top: 5px solid #6D5BFF; }
+.app > .doc > section:nth-of-type(5) { border-top-color: #38BDF8; }
+.app > .doc > section:nth-of-type(6) { border-top-color: #14B8A6; }
+.app > .doc > section:nth-of-type(7) { border-top-color: #FF6B8B; }
+#content > .sheet { box-shadow: 0 8px 24px rgba(109,91,255,.10); line-height: 1.6; }
+#content > .sheet h2 { margin: 0 0 8px; font-size: 22px; }
+#content > .sheet:first-child { color: #fff; border: 0; background: linear-gradient(135deg, #6D5BFF, #B23FFF 60%, #FF6B8B); }
+#content > .sheet:last-child { border-top: 5px solid #EF4444; }

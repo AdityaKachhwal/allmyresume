@@ -1,0 +1,12 @@
+.shared { max-width: 56rem; margin: 0 auto; padding: 1.5rem 1rem; min-height: 100vh; display: flex; flex-direction: column; gap: 2rem; }
+.shared section { display: flex; flex-direction: column; gap: 1rem; flex: 1; }
+.shared h1 { overflow-wrap: anywhere; }
+.shared .preview { width: 100%; height: 75vh; }
+.shared a.btn { text-decoration: none; display: inline-block; }
+.shared footer { text-align: center; opacity: .75; }
+.shared footer a { text-decoration: underline; }
+.share-box { display: flex; flex-direction: column; gap: .75rem; }
+.share-box input[type="text"], .share-box select { width: 100%; padding: .6rem; border-radius: .6rem; border: 1px solid currentColor; background: transparent; color: inherit; }
+.share-box option { color: #1B1446; }
+.share-box .row { flex-wrap: wrap; }
+.share-box a.btn { text-decoration: none; }

@@ -1,0 +1,26 @@
+:root[data-theme="light"] { --bg: #F6F3FF; --panel: #fff; --ink: #17142B; --mute: #6F6C86; --line: #E7E2F5; --hover: #EFEAFD; --acc: #6D5BFF; color-scheme: light; }
+:root[data-theme="dark"] { --bg: #0D0A1F; --panel: #181433; --ink: #F1EEFF; --mute: #9F9ABF; --line: #2A2552; --hover: #221D47; --acc: #9B8CFF; color-scheme: dark; }
+.slist .item { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; border-left: 3px solid transparent; }
+.slist .item[aria-current=page] { background: rgba(255,255,255,.13); border-image: linear-gradient(#6D5BFF, #B23FFF, #FF6B8B) 1; border-left-width: 3px; border-style: solid; border-color: transparent; border-width: 0 0 0 3px; border-radius: 0; }
+.slist .text { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.slist em { font-style: normal; margin-left: 6px; }
+.slist .head { margin: 14px 10px 6px; color: #A9A3D6; font-size: 13px; }
+.mono { flex: none; width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; font-weight: 700; font-size: 12px; color: #fff; }
+.theme { margin: 0 12px; padding: 9px; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; background: none; color: inherit; font: inherit; cursor: pointer; }
+.open { display: block; color: inherit; font-weight: 700; }
+.sheet { max-width: 720px; margin: 0 auto 16px; padding: 24px; position: relative; overflow: hidden; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; overflow-wrap: anywhere; }
+.band { position: absolute; inset: 0 0 auto; height: 10px; }
+.glyph { width: 56px; height: 68px; margin: 8px 0 12px; border-radius: 10px; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 12px; }
+.sheet h2 { margin: 4px 0; font: 800 30px "Bricolage Grotesque", sans-serif; }
+.sheet dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin: 18px 0 0; }
+.sheet dt { color: var(--mute); font-size: 13px; } .sheet dd { margin: 0; font-weight: 600; }
+.preview { display: block; width: 100%; max-width: 900px; height: 85vh; margin: 0 auto; border: 1px solid var(--line); border-radius: 12px; }
+.menu, .scrim { display: none; }
+@media (max-width: 820px) {
+  .app { grid-template-rows: 1fr; }
+  .menu { display: block; position: fixed; z-index: 6; left: 14px; bottom: 16px; width: 46px; height: 46px; border: 0; border-radius: 14px; background: #1B1446; color: #fff; font-size: 20px; }
+  .scrim { display: block; position: fixed; inset: 0; z-index: 7; background: rgba(14,10,38,.5); }
+  .side { position: fixed; inset: 0 auto 0 0; z-index: 8; width: 280px; transform: translateX(-100%); visibility: hidden; transition: .2s; }
+  .side.open { transform: none; visibility: visible; }
+  .slist { display: block; }
+}

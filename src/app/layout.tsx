@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./module5.css";
 
 export const metadata: Metadata = {
   title: "AllMyResume",

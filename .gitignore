@@ -7,3 +7,4 @@ next-env.d.ts
 *.tsbuildinfo
 /.env.example
 .DS_Store
+/AllMyResume-master-prompt.md

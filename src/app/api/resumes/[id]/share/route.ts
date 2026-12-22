@@ -20,7 +20,10 @@ export async function POST(req: Request, { params }: { params: { id: string } })
   // One live link per resume: a new link replaces the old one.
   const revoked = await admin.from("share_links").update({ revoked_at: new Date().toISOString() })
     .eq("resume_id", r.id).is("revoked_at", null);
-  if (revoked.error) return fail("Could not update the link.", 500);
+  if (revoked.error) {
+    console.error("Share link update error:", revoked.error);
+    return NextResponse.json({ error: revoked.error.message }, { status: 500 });
+  }
   if (action === "revoke") return NextResponse.json({ link: null });
 
   const { data: link, error } = await admin.from("share_links").insert({
@@ -30,7 +33,13 @@ export async function POST(req: Request, { params }: { params: { id: string } })
     expires_at: days ? new Date(Date.now() + days * 86400000).toISOString() : null,
     allow_download: body.allowDownload !== false,
   }).select("token,expires_at,views,allow_download").single();
-  if (error) return fail("Could not create the link.", 500);
+  if (error) {
+    console.error("Share link create error:", error);
+    return NextResponse.json(
+        { error: error.message, details: error.details, hint: error.hint, code: error.code },
+        { status: 500 }
+    );
+  }
 
   await admin.from("resumes").update({ shares: r.shares + 1 }).eq("id", r.id);
   return NextResponse.json({ link });

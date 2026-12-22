@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { findShare, signFile } from "@/lib/share";
+export const fetchCache = "force-no-store";
 
 export const dynamic = "force-dynamic";
 const headers = { "X-Robots-Tag": "noindex", "Cache-Control": "no-store" };

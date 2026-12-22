@@ -16,6 +16,7 @@ function friendly(message: string): string {
 
 export default function EmailAuth({ next }: { next: string }) {
   const [mode, setMode] = useState<"in" | "up">("in");
+  const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [show, setShow] = useState(false);
@@ -25,6 +26,7 @@ export default function EmailAuth({ next }: { next: string }) {
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setMsg(null);
+    if (mode === "up" && !name.trim()) return setMsg({ kind: "error", text: "Enter your name." });
     if (!/^\S+@\S+\.\S+$/.test(email)) return setMsg({ kind: "error", text: "Enter a valid email address." });
     if (password.length < 8) return setMsg({ kind: "error", text: "Use at least 8 characters for your password." });
     setBusy(true);
@@ -33,7 +35,7 @@ export default function EmailAuth({ next }: { next: string }) {
       const { data, error } = await supabase.auth.signUp({
         email,
         password,
-        options: { emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}` },
+        options: { data: { full_name: name.trim() }, emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}` },
       });
       setBusy(false);
       if (error) return setMsg({ kind: "error", text: friendly(error.message) });
@@ -57,6 +59,12 @@ export default function EmailAuth({ next }: { next: string }) {
         <button type="button" role="tab" aria-selected={mode === "in"} onClick={() => { setMode("in"); setMsg(null); }}>Sign in</button>
         <button type="button" role="tab" aria-selected={mode === "up"} onClick={() => { setMode("up"); setMsg(null); }}>Create account</button>
       </div>
+      {mode === "up" && (
+        <>
+          <label htmlFor="nm">Name</label>
+          <input id="nm" className="fld" autoComplete="name" maxLength={60} value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" />
+        </>
+      )}
       <label htmlFor="em">Email</label>
       <input id="em" className="fld" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" />
       <label htmlFor="pw">Password</label>

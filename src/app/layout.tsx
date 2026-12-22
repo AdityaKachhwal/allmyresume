@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import "./module5.css";
+import "./module7.css";
 
 export const metadata: Metadata = {
-  title: "AllMyResume",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
+  title: { default: "AllMyResume", template: "%s | AllMyResume" },
+  openGraph: { siteName: "AllMyResume", type: "website" },
   description: "Every version of your career, in one place. Organize, download and share all your resumes.",
 };
 

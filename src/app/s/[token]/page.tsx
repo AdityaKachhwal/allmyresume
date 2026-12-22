@@ -4,7 +4,10 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import "@/app/module5.css";
 import "@/components/share.css";
 
+
 export const dynamic = "force-dynamic";
+
+export const fetchCache = "force-no-store";
 export const metadata: Metadata = {
   title: "Shared resume | AllMyResume",
   robots: { index: false, follow: false },
